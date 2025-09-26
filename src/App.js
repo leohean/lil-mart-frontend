@@ -11,7 +11,8 @@ import ProductPage from './pages/ProductPage/ProductPage.js'
 import Register from './pages/Register/Register.js';
 import RegisterUser from './pages/Register/RegisterUser/RegisterUser.js';
 import RegisterMarket from './pages/Register/RegisterMarket/RegisterMarket.js';
-import ShoppingCart from './pages/ShoppingCart/ShoppingCart.js';
+import ClientHome from './pages/ClientHome/ClientHome.js';
+import ShoppingCart from './pages/ClientHome/ShoppingCart/ShoppingCart.js';
 import MarketHome from './pages/MarketHome/MarketHome.js';
 
 function App() {
@@ -57,7 +58,12 @@ function App() {
           />
 
           <Route 
-          path="/shoppingmarket" 
+          path="/clienthome" 
+          element={<ClientHome/>}
+          />
+
+          <Route 
+          path="/clientHome/shoppingcart" 
           element={<ShoppingCart/>}
           />
 

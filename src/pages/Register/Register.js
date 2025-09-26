@@ -20,7 +20,7 @@ export default function Register(){
                 <div className={styles.options}>
                     <div className={styles.optionRegister} onClick={() => navigate('/register/registeruser')}>
                         <FontAwesomeIcon icon={faUser} size="4x"/>
-                        <h3>Uma nova conta</h3>
+                        <h3>Um novo cliente</h3>
                     </div>
                     <div className={styles.optionRegister} onClick={() => navigate('/register/registermarket')}>
                         <FontAwesomeIcon icon={faStore} size="4x"/>

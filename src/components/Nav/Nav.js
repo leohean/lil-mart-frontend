@@ -7,9 +7,11 @@ import { getLogin } from './../../features/auth/services/getLogin.service.ts'
 import { useLogoutMutate } from './../../features/auth/hooks/useLogoutMutate.ts'
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBars } from '@fortawesome/free-solid-svg-icons';
 import { faAppleWhole } from '@fortawesome/free-solid-svg-icons';
+import { faBars } from '@fortawesome/free-solid-svg-icons';
 import { faX } from '@fortawesome/free-solid-svg-icons';
+import { faCartShopping } from '@fortawesome/free-solid-svg-icons';
+
 
 import ButtonPrimary from './../Button/ButtonPrimary/ButtonPrimary.js'
 import ButtonSecondary from './../Button/ButtonSecondary/ButtonSecondary.js'
@@ -29,7 +31,7 @@ export default function Nav(){
 
     const[role, setRole] = useState("");
     useEffect(() => {
-    const fetchUserInfo = async () => {
+    const loginInfo = async () => {
         try {
             const login = await getLogin();
             setIsLogged(true);
@@ -40,7 +42,7 @@ export default function Nav(){
         }
     };
 
-    fetchUserInfo();
+    loginInfo();
     });
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -65,16 +67,27 @@ export default function Nav(){
                      
                 
                 <div className={styles.buttons}>
+                    {isLogged ? (
+                        <ButtonSecondary name="Sair" event={handleLogout} />
+                    ) : null}
+
+                    { role === "ROLE_USER" && location.pathname !== "/clientHome"? (
+                        <>
+                            <ButtonSecondary name="Minha conta" event={() => {navigate("/clienthome")}} />
+                        </>
+                    ) : null
+                    }
+
                     { role === "ROLE_USER" && location.pathname !== "/shoppingcart"? (
-                        <ButtonPrimary name="Meu carrinho" event={() => {navigate("/shoppingcart")}} />
+                        <>
+                            <ButtonPrimary icon={faCartShopping} name="Carrinho" event={() => {navigate("/shoppingcart")}} />
+                        </>
                     ) : role === "ROLE_MARKET" && location.pathname !== "/markethome" ? (
                         <ButtonPrimary name="Meu mercado" event={() => {navigate("/markethome")}} />
                     ) : null
                     }
 
-                    {isLogged ? (
-                        <ButtonSecondary name="Sair" event={handleLogout} />
-                    ) : null}
+                    
 
                     {!isLogged && location.pathname !== "/login" ? (
                         <ButtonSecondary name="Entrar" event={() => navigate('/login')} />

@@ -1,0 +1,14 @@
+.shoppingCartTitle{
+    font-size: 60px;
+    font-weight: 600;
+    margin-left: 13%;
+    padding-bottom: 24px;
+}
+
+.shoppingCartGrid{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 72px;
+}
