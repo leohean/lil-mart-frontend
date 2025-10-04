@@ -9,6 +9,7 @@ export const getShoppingCartItems = async (): Promise<any> =>{
 
     if(id){
         const response = await api.get<ProductPage>(`/user/${id}/shoppingcart?page=0&size=10&sort=id,asc`);
+        console.log(response);
         const products = response.data.content;
 
         return products;

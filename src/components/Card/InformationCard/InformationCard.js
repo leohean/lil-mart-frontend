@@ -45,7 +45,7 @@ export default function InformationCard({image, name, description, category, pri
                             <h4>Valor:</h4> R${price}
                         </div> 
                         <div>
-                            <h4>Qtd. no estoque:</h4> {stockQuantity}
+                            <h4>Quantidade:</h4> {stockQuantity}
                         </div>
                     </div>
                 </div>

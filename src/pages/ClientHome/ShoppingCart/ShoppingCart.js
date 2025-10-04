@@ -16,12 +16,12 @@ export default function ShoppingCart(){
     const [id, setId] = useState(null);
     const [stockQuantity, setStockQuantity] = useState(null);
 
-    const handleOpenModal = (id, stockQuantity) => { 
+    const handleOpenModal = (idShoppingCartItem, quantityShoppingCartItem) => { 
         setIsModalOpen(prev => !prev)
         setError("")
 
-        setId(id);
-        setStockQuantity(stockQuantity)
+        setId(idShoppingCartItem);
+        setStockQuantity(quantityShoppingCartItem)
     }
     
     const {data, refetch} = useGetShoppingCartItems();
@@ -38,11 +38,11 @@ export default function ShoppingCart(){
                 category = {productData.category}
                 price = {productData.price}
                 unitMeasurement = {productData.unitMeasurement}
-                stockQuantity = {productData.stockQuantity}
+                stockQuantity = {productData.quantityShoppingCartItem}
                 eventEdit={() =>
                     handleOpenModal(
-                    productData.id,
-                    productData.stockQuantity
+                    productData.idShoppingCartItem,
+                    productData.quantityShoppingCartItem
                     )
                 }
                 eventExclude={()=>{
